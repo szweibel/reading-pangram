@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading a Pangram result</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section id="cover">
+<div class="slide" style="justify-content:center">
+<h1>Reading a Pangram result</h1>
+<p style="margin-top:84px;font-size:40px"><b>Stephen Zweibel</b></p>
+<p class="muted" style="margin-top:10px;font-size:28px">Digital Scholarship Librarian, Mina Rees Library<br>The Graduate Center, CUNY</p>
+</div>
+</section>
+
+<section id="summary">
+<div class="slide">
+<h2>Three kinds of result</h2>
+<table>
+<tr><th style="width:600px">Pangram result</th><th>Evidence</th></tr>
+<tr><td><b>100% AI, high confidence</b></td><td>Very strong evidence that AI wrote or rewrote the text, if it is ordinary prose and at least a few paragraphs long.</td></tr>
+<tr><td><b>Part AI, or AI-assisted</b></td><td>Good evidence that some AI was used. The percentage and the highlighted sentences are much less certain.</td></tr>
+<tr><td><b>100% human</b></td><td>Weak evidence that no AI was used. Pangram usually catches text pasted from a chatbot, but often misses AI text that was edited or disguised.</td></tr>
+</table>
+<p class="after">You can’t tell from any of these results whose ideas are in the text.</p>
+</div>
+</section>
+
+<section id="numbers">
+<div class="slide">
+<h2>Percentage and confidence</h2>
+<div class="cols">
+<div class="col"><h3>Percentage</h3><p>Share of the text labeled AI.</p><p style="margin-top:28px">A score of 60% means that 60% of the text was labeled AI. People often misread it as a 60% chance that AI was used.</p></div>
+<div class="col"><h3>Confidence</h3><p>High, medium or low, for each segment.</p><p style="margin-top:28px">The ratings are in the Details tab.</p></div>
+</div>
+<p style="margin-top:80px">A 100% score can be made up of low-confidence segments.</p>
+<p class="source">Pangram help center, reviewed December 23, 2026; Pangram 4.2 model card</p>
+</div>
+</section>
+
+<section id="human">
+<div class="slide">
+<h2>Human writing flagged as AI</h2>
+<table>
+<tr><th style="width:1120px">Independent tests</th><th style="width:300px">Human texts</th><th>Flagged</th></tr>
+<tr><td>Research abstracts</td><td>5,000</td><td><b>1</b></td></tr>
+<tr><td>Blogs, fiction and science writing</td><td>495</td><td><b>0</b></td></tr>
+<tr><td>Research abstracts, 2013–2015</td><td>306</td><td><b>0</b></td></tr>
+<tr><td>Papers by graduate students who are non-native English speakers</td><td>40</td><td><b>0</b></td></tr>
+</table>
+<p class="after">Pangram reports about 1 in 9,300 for the current version, on a million documents.</p>
+<p style="margin-top:20px">Researchers mostly test on writing from before ChatGPT, since they can be sure a person wrote it.</p>
+<p class="source">arXiv 2610.11599 (Pangram 3.3.2); Epoch AI, July 2026 (3.3.2); Karr et al. 2026 (3.2); Van Vlasselaer et al. 2026; Pangram 4.2 model card</p>
+</div>
+</section>
+
+<section id="rewriting">
+<div class="slide">
+<h2>Human drafts edited with AI</h2>
+<table>
+<tr><th style="width:1400px">Type of editing</th><th>Labeled AI</th></tr>
+<tr><td>Abstracts, AI asked to improve the prose (Pangram 3.2)</td><td><b>64%</b></td></tr>
+<tr><td>Student essays, substantial AI edits (Pangram 4, company test)</td><td><b>3.6%</b></td></tr>
+<tr><td>Peer reviews, AI polish for grammar and flow (Pangram 3.0)</td><td><b>3.1%</b></td></tr>
+<tr><td>Student essays, light AI proofreading (Pangram 4, company test)</td><td><b>0.01%</b></td></tr>
+</table>
+<p class="after">If someone writes a full draft and has ChatGPT rewrite it, Pangram can label the whole text AI.</p>
+<p class="source">64%: abstracts scored at least half AI. Other rows: texts labeled fully AI. Karr et al. 2026 (2013–2015 abstracts); Saha et al. 2026; Pangram 4 technical report</p>
+</div>
+</section>
+
+<section id="partial">
+<div class="slide">
+<h2>Partial scores</h2>
+<div class="cols">
+<div class="col"><h3>Good evidence of some AI use</h3><ul><li>None of 159 conference papers from 2022 scored 50% or higher.</li><li>None of 495 human passages came back “Mixed.”</li><li>For 40 student papers with AI sections pasted in, Pangram’s average estimate was within one point of the true share.</li></ul></div>
+<div class="col"><h3>Poor evidence of how much, or which sentences</h3><ul><li>Pangram 4 labeled 41% of substantially AI-edited student essays human.</li><li>Labels for a passage can change when it is scanned without the rest of the paper.</li><li>Changing a word or two can flip a borderline passage.</li></ul></div>
+</div>
+<p class="source">NeurIPS blog, June 2026; Epoch AI, July 2026; Van Vlasselaer et al. 2026; Pangram 4 technical report; arXiv 2612.41139</p>
+</div>
+</section>
+
+<section id="misses">
+<div class="slide">
+<h2>AI writing labeled human or mixed</h2>
+<h3>Share of AI-written passages that Pangram missed</h3>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Plain prompt</p><div style="width:3px;height:46px;background:#111111"></div><p><b>0%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Imitating a known author</p><div style="width:99px;height:46px;background:#111111"></div><p><b>10%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Imitating a scientific author</p><div style="width:248px;height:46px;background:#111111"></div><p><b>25%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Run through a humanizer</p><div style="width:947px;height:46px;background:#111111"></div><p><b>97%</b></p></div>
+</div>
+<p class="after">Researchers got conflicting results with humanizers. The 97% is for one tool and an older version of Pangram. University of Chicago researchers tried a different tool, and Pangram still caught nearly all of the longer passages.</p>
+<p class="source">First three rows: Epoch AI, July 2026 (Pangram 3.3.2). Humanizer: Karr et al. 2026 (3.2), AI-edited and AI-written abstracts scored under half AI. Jabarian and Imas 2025</p>
+</div>
+</section>
+
+<section id="exceptions">
+<div class="slide">
+<h2>Exceptions at 100% AI</h2>
+<ul style="width:1660px">
+<li><b>Short text.</b> The company warns users about anything under 150 words.</li>
+<li><b>AI transcription and machine translation.</b> The company says results are less reliable for both.</li>
+<li><b>Poetry, code, math, tables and reference lists.</b> The company gives the same warning.</li>
+<li><b>Deliberate gaming.</b> One writer spent about 90 minutes editing a human paragraph until it scored 100% AI.</li>
+<li><b>Human writing since ChatGPT.</b> I found no large test with confirmed authorship.</li>
+</ul>
+<p class="source">Pangram 4.2 model card; Finch, July 2026 (Pangram 3.3.2)</p>
+</div>
+</section>
+
+<section id="sources">
+<div class="slide">
+<h2 style="margin-bottom:40px">Sources</h2>
+<ul style="font-size:28px;line-height:1.3">
+<li style="margin-bottom:16px">Jabarian and Imas, “Artificial Writing and Automated Detection,” 2025. <a style="color:#1a4f9c" href="https://www.nber.org/papers/w34223">NBER w34223</a></li>
+<li style="margin-bottom:16px">Karr, Khvatskii, Hua and Chawla, “Why AI Detection Fails for Academic Integrity,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2608.11256">arXiv 2608.11256</a></li>
+<li style="margin-bottom:16px">Saha et al., “Policies Permitting LLM Use for Polishing Peer Reviews Are Currently Not Enforceable,” ICML 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2603.20450">arXiv 2603.20450</a></li>
+<li style="margin-bottom:16px">Van Vlasselaer, Van Droogenbroeck and Spruyt, “Who wrote this?”, 2026. <a style="color:#1a4f9c" href="https://doi.org/10.1007/s40979-026-00226-w">doi 10.1007/s40979-026-00226-w</a></li>
+<li style="margin-bottom:16px">“Large Language Model Turnover Undermines Screening for AI-Assisted Scientific Writing,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2610.11599">arXiv 2610.11599</a></li>
+<li style="margin-bottom:16px">“Deslopper,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2612.41139">arXiv 2612.41139</a></li>
+<li style="margin-bottom:16px">Epoch AI, July 15, 2026. <a style="color:#1a4f9c" href="https://epoch.ai/data-insights/ai-detectors-false-negatives">AI detectors rarely flag human writing</a></li>
+<li style="margin-bottom:16px">NeurIPS, June 2, 2026. <a style="color:#1a4f9c" href="https://blog.neurips.cc/2026/06/02/ai-generated-papers-in-the-neurips-2026-position-paper-track/">AI-generated papers in the Position Paper Track</a></li>
+<li style="margin-bottom:16px">Pangram. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2607.27183">Pangram 4 technical report</a>; <a style="color:#1a4f9c" href="https://www.pangram.com/research/model-card/pangram-4-2">4.2 model card</a>; <a style="color:#1a4f9c" href="https://www.pangram.com/blog/what-does-your-ai-detection-score-mean">guide to scores</a></li>
+<li style="margin-bottom:16px">Finch, July 27, 2026. <a style="color:#1a4f9c" href="https://charliefinch10.substack.com/p/fooling-pangram-how-one-word-made">Fooling Pangram</a></li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({width:1920,height:1080,margin:0.02,center:false,hash:true,slideNumber:true,transition:'none'});
+</script>
+</body>
+</html>
