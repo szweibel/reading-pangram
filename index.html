@@ -35,13 +35,30 @@
 
 <section id="numbers">
 <div class="slide">
-<h2>Percentage and confidence</h2>
-<div class="cols">
-<div class="col"><h3>Percentage</h3><p>Share of the text labeled AI.</p><p style="margin-top:28px">A score of 60% means that 60% of the text was labeled AI. People often misread it as a 60% chance that AI was used.</p></div>
-<div class="col"><h3>Confidence</h3><p>High, medium or low, for each segment.</p><p style="margin-top:28px">The ratings are in the Details tab.</p></div>
-</div>
-<p style="margin-top:80px">A 100% score can be made up of low-confidence segments.</p>
+<h2>Parts of a Pangram result</h2>
+<table>
+<tr><th style="width:430px">Part</th><th style="width:330px">Example</th><th>Meaning</th></tr>
+<tr><td><b>Word count</b></td><td>1,200 words</td><td>Longer texts give more reliable results. Pangram warns about anything under 150 words.</td></tr>
+<tr><td><b>Percentage</b></td><td>60%</td><td>Share of the text labeled AI. People often misread it as a 60% chance that AI was used.</td></tr>
+<tr><td><b>Confidence</b></td><td>High</td><td>High, medium or low, for each segment. The ratings are in the Details tab, so they are easy to miss.</td></tr>
+<tr><td><b>Highlighting</b></td><td><span style="background:#e4e4e4">One sentence</span></td><td>Segments labeled AI. The label on any one sentence is weak evidence.</td></tr>
+</table>
 <p class="source">Pangram help center, reviewed December 23, 2026; Pangram 4.2 model card</p>
+</div>
+</section>
+
+<section id="examples">
+<div class="slide">
+<h2>Example results</h2>
+<table style="font-size:34px">
+<tr><th style="width:230px">Length</th><th style="width:250px">Percentage</th><th style="width:330px">Confidence</th><th>Reading</th></tr>
+<tr><td>1,200 words</td><td><b>100% AI</b></td><td>High throughout</td><td>Very strong evidence that AI wrote or rewrote the text.</td></tr>
+<tr><td>1,200 words</td><td><b>100% AI</b></td><td>Mostly low</td><td>Weaker evidence, even though the percentage is the same.</td></tr>
+<tr><td>1,200 words</td><td><b>60% AI</b></td><td>Mixed</td><td>Good evidence that some AI was used. The true share could be well above or below 60%.</td></tr>
+<tr><td>1,200 words</td><td><b>100% human</b></td><td>High throughout</td><td>AI is less likely, but edited or disguised AI text can also get this result.</td></tr>
+<tr><td>90 words</td><td><b>100% AI</b></td><td>High throughout</td><td>Too short to rely on.</td></tr>
+</table>
+<p class="source">Made-up results, for illustration. The low-confidence reading follows Pangram’s guidance. I found no study that tested confidence ratings.</p>
 </div>
 </section>
 
