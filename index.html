@@ -25,7 +25,7 @@
 <h2>Summary</h2>
 <table>
 <tr><th style="width:600px">Pangram result</th><th>Evidence</th></tr>
-<tr><td><b>100% AI, high confidence</b></td><td>Very strong evidence that the text was written or rewritten by AI, for ordinary prose of at least a few paragraphs.</td></tr>
+<tr><td><b>100% AI, high confidence</b></td><td>Strong evidence that the text was written or rewritten by AI, for ordinary prose of at least a few paragraphs.</td></tr>
 <tr><td><b>Part AI, or AI-assisted</b></td><td>Good evidence that some AI was used. The percentage and the highlighted sentences are less certain.</td></tr>
 <tr><td><b>100% human</b></td><td>Weak evidence that no AI was used. In tests, text pasted from a chatbot was usually identified. AI text that had been edited or disguised was often missed.</td></tr>
 </table>
@@ -52,9 +52,9 @@
 <h2>Example results</h2>
 <table style="font-size:34px">
 <tr><th style="width:230px">Length</th><th style="width:250px">Percentage</th><th style="width:330px">Confidence</th><th>Reading</th></tr>
-<tr><td>1,200 words</td><td><b>100% AI</b></td><td>High throughout</td><td>Very strong evidence that the text was written or rewritten by AI.</td></tr>
+<tr><td>1,200 words</td><td><b>100% AI</b></td><td>High throughout</td><td>Strong evidence that the text was written or rewritten by AI.</td></tr>
 <tr><td>1,200 words</td><td><b>100% AI</b></td><td>Mostly low</td><td>Weaker evidence of AI writing, because of the low confidence.</td></tr>
-<tr><td>1,200 words</td><td><b>60% AI</b></td><td>Mixed</td><td>Good evidence that some AI was used. The true share could be well above or below 60%.</td></tr>
+<tr><td>1,200 words</td><td><b>60% AI</b></td><td>Mixed</td><td>Good evidence that some AI was used. The true share could be quite different from 60%.</td></tr>
 <tr><td>1,200 words</td><td><b>100% human</b></td><td>High throughout</td><td>Weak evidence that no AI was used. Edited or disguised AI text is sometimes labeled human.</td></tr>
 <tr><td>90 words</td><td><b>100% AI</b></td><td>High throughout</td><td>Less reliable, because the text is under 150 words.</td></tr>
 </table>
@@ -62,19 +62,35 @@
 </div>
 </section>
 
+<section id="labels">
+<div class="slide">
+<h2>Accuracy of each label</h2>
+<table>
+<tr><th style="width:900px">Pangram 4.1 label</th><th>Documents containing AI writing</th></tr>
+<tr><td>AI</td><td><b>More than 99%</b></td></tr>
+<tr><td>Mixed</td><td><b>94%</b></td></tr>
+<tr><td>Human</td><td><b>3%</b></td></tr>
+</table>
+<p class="after">Researchers ran about 28,000 documents from 24 public collections through Pangram, including student essays, peer reviews, news and fiction.</p>
+<p style="margin-top:20px">Human writing that had been edited or rewritten with AI was left out. Researchers would get different percentages from collections with a different share of AI writing.</p>
+<p class="source">Desai et al., November 2026. One of the 12 authors works at Pangram.</p>
+</div>
+</section>
+
 <section id="human">
 <div class="slide">
 <h2>Human writing labeled AI</h2>
 <table>
-<tr><th style="width:1120px">Independent tests</th><th style="width:300px">Human texts</th><th>Labeled AI</th></tr>
+<tr><th style="width:1120px">Tests</th><th style="width:300px">Human texts</th><th>Labeled AI</th></tr>
+<tr><td>English texts from 24 public collections</td><td>9,687</td><td><b>0</b></td></tr>
 <tr><td>Research abstracts</td><td>5,000</td><td><b>1</b></td></tr>
+<tr><td>Posts and comments on the LessWrong forum, before 2020</td><td>1,226</td><td><b>0</b></td></tr>
 <tr><td>Blogs, fiction and science writing</td><td>495</td><td><b>0</b></td></tr>
-<tr><td>Research abstracts, 2013–2015</td><td>306</td><td><b>0</b></td></tr>
-<tr><td>Papers by graduate students who are non-native English speakers</td><td>40</td><td><b>0</b></td></tr>
+<tr><td>Graduate papers by non-native English speakers</td><td>40</td><td><b>0</b></td></tr>
 </table>
 <p class="after">In the company’s test of the current version, on a million documents, the rate was about 1&nbsp;in&nbsp;9,300.</p>
 <p style="margin-top:20px">Researchers mostly test on writing from before ChatGPT, since they can be sure a person wrote it.</p>
-<p class="source">arXiv 2610.11599 (Pangram 3.3.2); Epoch AI, July 2026 (3.3.2); Karr et al. 2026 (3.2); Van Vlasselaer et al. 2026; Pangram 4.2 model card</p>
+<p class="source">Desai et al., November 2026 (Pangram 4.1; one author works at Pangram); arXiv 2610.11599 (3.3.2); LessWrong, December 2026; Epoch AI, July 2026 (3.3.2); Van Vlasselaer et al. 2026; Pangram 4.2 model card</p>
 </div>
 </section>
 
@@ -97,25 +113,26 @@
 <div class="slide">
 <h2>Scores between 0% and 100%</h2>
 <div class="cols">
-<div class="col"><h3>Tests of whether AI was used</h3><ul><li>None of 159 conference papers from 2022 was given a score of 50% or higher.</li><li>None of 495 human passages was labeled “Mixed.”</li></ul></div>
-<div class="col"><h3>Tests of how much AI was used, and where</h3><ul><li>For 40 student papers with AI sections pasted in, the average estimate was within one point of the true share.</li><li>41% of student essays with substantial AI edits were labeled human (Pangram 4).</li><li>Labels for a passage can change when it is scanned without the rest of the paper.</li><li>The label on a borderline passage can change after an edit of a word or two.</li></ul></div>
+<div class="col"><h3>Tests of whether AI was used</h3><ul><li>94% of the documents labeled “Mixed” in a November 2026 study contained AI writing (Pangram 4.1).</li><li>None of 159 conference papers from 2022 was given a score of 50% or higher.</li><li>None of 495 human passages was labeled “Mixed.”</li></ul></div>
+<div class="col"><h3>Tests of how much AI was used, and where</h3><ul><li>For 40 student papers with AI sections pasted in, the average estimate was within one point of the true share.</li><li>In a company test, 65% of texts written by people and AI together were labeled mixed, and 28% were labeled human (Pangram 4).</li><li>Some passages were labeled differently when scanned without the rest of the paper.</li><li>Some borderline passages were labeled differently after an edit of a word or two.</li></ul></div>
 </div>
-<p class="source">NeurIPS blog, June 2026; Epoch AI, July 2026; Van Vlasselaer et al. 2026; Pangram 4 technical report; arXiv 2612.41139</p>
+<p class="source">Desai et al., November 2026; NeurIPS blog, June 2026; Epoch AI, July 2026; Van Vlasselaer et al. 2026; Pangram 4 technical report; arXiv 2612.41139</p>
 </div>
 </section>
 
 <section id="misses">
 <div class="slide">
-<h2>AI writing missed by Pangram</h2>
-<h3>AI-written passages labeled human or mixed</h3>
+<h2>AI writing not detected</h2>
+<h3>Percentage of AI-written texts not detected</h3>
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Plain prompt</p><div style="width:3px;height:46px;background:#111111"></div><p><b>0%</b></p></div>
-<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Imitating a known author</p><div style="width:99px;height:46px;background:#111111"></div><p><b>10%</b></p></div>
-<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Imitating a scientific author</p><div style="width:248px;height:46px;background:#111111"></div><p><b>25%</b></p></div>
-<div style="display:flex;align-items:center;gap:24px;height:76px"><p style="width:560px">Run through a humanizer</p><div style="width:947px;height:46px;background:#111111"></div><p><b>97%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:66px"><p style="width:760px">Written from a plain prompt</p><div style="width:3px;height:42px;background:#111111"></div><p><b>0%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:66px"><p style="width:760px">Written to imitate a known author</p><div style="width:130px;height:42px;background:#111111"></div><p><b>10%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:66px"><p style="width:760px">Human text rewritten by AI in a similar style</p><div style="width:156px;height:42px;background:#111111"></div><p><b>12%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:66px"><p style="width:760px">Written to imitate a scientific author</p><div style="width:325px;height:42px;background:#111111"></div><p><b>25%</b></p></div>
+<div style="display:flex;align-items:center;gap:24px;height:66px"><p style="width:760px">Human text rewritten by newer AI</p><div style="width:754px;height:42px;background:#111111"></div><p><b>58%</b></p></div>
 </div>
-<p class="after">Researchers have reported conflicting results for humanizers. The 97% is for one tool and an older version of Pangram. In a University of Chicago test of a different tool, nearly all of the longer passages were still identified as AI.</p>
-<p class="source">Epoch AI, July 2026 (Pangram 3.3.2), for the first three rows. Karr et al. 2026 (3.2) for the humanizer row, AI-edited and AI-written abstracts given a score under half AI. Jabarian and Imas 2025</p>
+<p class="after">People use humanizers to disguise AI text. In a November 2026 test of 18 of them, 1 of 50 texts from one tool was labeled human by Pangram 4.1. All 50 from another tool were labeled human. The test was run by a company that sells a humanizer.</p>
+<p class="source">Epoch AI, July 2026 (Pangram 3.3.2), for the plain prompt and imitation rows, counting “Mixed” as not detected. Vals AI, September 2026 (4.0), for the rewriting rows, counting “Mixed” as detected; the last row is 73 texts by GPT-6 Astra and Claude Opus 5. HumanizerEval, November 2026</p>
 </div>
 </section>
 
@@ -124,29 +141,42 @@
 <h2>Less reliable or untested cases</h2>
 <ul style="width:1660px">
 <li><b>Short text.</b> The company warns users about texts under 150 words.</li>
-<li><b>AI transcription and machine translation.</b> The company says results are less reliable for both.</li>
-<li><b>Poetry, code, math, tables and reference lists.</b> The company gives the same warning.</li>
+<li><b>AI translation.</b> The wording comes from AI, so a person’s own writing can be labeled AI after it is translated.</li>
+<li><b>AI dictation apps.</b> Some apps edit what a person says, so dictated text can be labeled AI.</li>
+<li><b>Poetry, code, math, tables and reference lists.</b> The company says results are less reliable.</li>
+<li><b>Repetitive text.</b> The company has paid two prizes for human texts labeled AI. One was a 2007 hypnosis script and the other was a 2006 poem made mostly of one repeated line.</li>
 <li><b>Deliberate gaming.</b> One writer spent about 90 minutes editing a human paragraph until it was labeled 100% AI.</li>
 <li><b>Human writing since ChatGPT.</b> I found no large test with confirmed authorship.</li>
 </ul>
-<p class="source">Pangram 4.2 model card; Finch, July 2026 (Pangram 3.3.2)</p>
+<p class="source">Pangram 4.2 model card; Wispr Flow help page, “Auto Cleanup”; Effort News, December 2026; Finch, July 2026 (Pangram 3.3.2)</p>
+</div>
+</section>
+
+<section id="conclusion">
+<div class="slide">
+<h2>Conclusion</h2>
+<p style="font-size:60px;line-height:1.4;width:1600px">If a text is at least a few paragraphs of ordinary prose, and Pangram labels it 100% AI with high confidence, it was very likely written or rewritten by AI.</p>
 </div>
 </section>
 
 <section id="sources">
 <div class="slide">
 <h2 style="margin-bottom:40px">Sources</h2>
-<ul style="font-size:28px;line-height:1.3">
-<li style="margin-bottom:16px">Jabarian and Imas, “Artificial Writing and Automated Detection,” 2025. <a style="color:#1a4f9c" href="https://www.nber.org/papers/w34223">NBER w34223</a></li>
-<li style="margin-bottom:16px">Karr, Khvatskii, Hua and Chawla, “Why AI Detection Fails for Academic Integrity,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2608.11256">arXiv 2608.11256</a></li>
-<li style="margin-bottom:16px">Saha et al., “Policies Permitting LLM Use for Polishing Peer Reviews Are Currently Not Enforceable,” ICML 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2603.20450">arXiv 2603.20450</a></li>
-<li style="margin-bottom:16px">Van Vlasselaer, Van Droogenbroeck and Spruyt, “Who wrote this?”, 2026. <a style="color:#1a4f9c" href="https://doi.org/10.1007/s40979-026-00226-w">doi 10.1007/s40979-026-00226-w</a></li>
-<li style="margin-bottom:16px">“Large Language Model Turnover Undermines Screening for AI-Assisted Scientific Writing,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2610.11599">arXiv 2610.11599</a></li>
-<li style="margin-bottom:16px">“Deslopper,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2612.41139">arXiv 2612.41139</a></li>
-<li style="margin-bottom:16px">Epoch AI, July 15, 2026. <a style="color:#1a4f9c" href="https://epoch.ai/data-insights/ai-detectors-false-negatives">AI detectors rarely flag human writing</a></li>
-<li style="margin-bottom:16px">NeurIPS, June 2, 2026. <a style="color:#1a4f9c" href="https://blog.neurips.cc/2026/06/02/ai-generated-papers-in-the-neurips-2026-position-paper-track/">AI-generated papers in the Position Paper Track</a></li>
-<li style="margin-bottom:16px">Pangram. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2607.27183">Pangram 4 technical report</a>; <a style="color:#1a4f9c" href="https://www.pangram.com/research/model-card/pangram-4-2">4.2 model card</a>; <a style="color:#1a4f9c" href="https://www.pangram.com/blog/what-does-your-ai-detection-score-mean">guide to scores</a></li>
-<li style="margin-bottom:16px">Finch, July 27, 2026. <a style="color:#1a4f9c" href="https://charliefinch10.substack.com/p/fooling-pangram-how-one-word-made">Fooling Pangram</a></li>
+<ul style="font-size:27px;line-height:1.3">
+<li style="margin-bottom:12px">Desai et al., “Frontier models need only one text to unmask its human or AI author,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2611.26216">arXiv 2611.26216</a></li>
+<li style="margin-bottom:12px">Karr, Khvatskii, Hua and Chawla, “Why AI Detection Fails for Academic Integrity,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2608.11256">arXiv 2608.11256</a></li>
+<li style="margin-bottom:12px">Saha et al., “Policies Permitting LLM Use for Polishing Peer Reviews Are Currently Not Enforceable,” ICML 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2603.20450">arXiv 2603.20450</a></li>
+<li style="margin-bottom:12px">Van Vlasselaer, Van Droogenbroeck and Spruyt, “Who wrote this?”, 2026. <a style="color:#1a4f9c" href="https://doi.org/10.1007/s40979-026-00226-w">doi 10.1007/s40979-026-00226-w</a></li>
+<li style="margin-bottom:12px">“Large Language Model Turnover Undermines Screening for AI-Assisted Scientific Writing,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2610.11599">arXiv 2610.11599</a></li>
+<li style="margin-bottom:12px">“Deslopper,” 2026. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2612.41139">arXiv 2612.41139</a></li>
+<li style="margin-bottom:12px">Epoch AI, July 15, 2026. <a style="color:#1a4f9c" href="https://epoch.ai/data-insights/ai-detectors-false-negatives">AI detectors rarely flag human writing</a></li>
+<li style="margin-bottom:12px">NeurIPS, June 2, 2026. <a style="color:#1a4f9c" href="https://blog.neurips.cc/2026/06/02/ai-generated-papers-in-the-neurips-2026-position-paper-track/">AI-generated papers in the Position Paper Track</a></li>
+<li style="margin-bottom:12px">Vals AI, September 30, 2026. <a style="color:#1a4f9c" href="https://www.vals.ai/blogs/ai-detection-benchmark">Has the Bitter Lesson Come for AI Detectors?</a></li>
+<li style="margin-bottom:12px">HumanizerEval, November 23, 2026. <a style="color:#1a4f9c" href="https://www.humanizereval.com/blog/can-ai-detectors-detect-humanized-text/">Can AI Detectors Detect Humanized Text?</a></li>
+<li style="margin-bottom:12px">Ruby, LessWrong, December 7, 2026. <a style="color:#1a4f9c" href="https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the">I spent $715 trying to claim the Pangram bounty</a></li>
+<li style="margin-bottom:12px">Effort News, December 18, 2026. <a style="color:#1a4f9c" href="https://www.effort.news/pangram">Report on the Pangram bounty</a></li>
+<li style="margin-bottom:12px">Pangram. <a style="color:#1a4f9c" href="https://arxiv.org/abs/2607.27183">Pangram 4 technical report</a>; <a style="color:#1a4f9c" href="https://www.pangram.com/research/model-card/pangram-4-2">4.2 model card</a>; <a style="color:#1a4f9c" href="https://www.pangram.com/blog/what-does-your-ai-detection-score-mean">guide to scores</a></li>
+<li style="margin-bottom:12px">Finch, July 27, 2026. <a style="color:#1a4f9c" href="https://charliefinch10.substack.com/p/fooling-pangram-how-one-word-made">Fooling Pangram</a></li>
 </ul>
 </div>
 </section>
