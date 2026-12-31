@@ -20,6 +20,7 @@ html,body,.reveal-viewport{background:#ffffff}
 .slide .cols{display:flex;gap:80px}
 .slide .col{width:824px;box-sizing:border-box;padding-top:24px;border-top:1px solid #d4d4d4}
 .slide .muted{color:#5c5c5c}
+.slide .tight li{margin:0 0 12px}
 
 .reveal .slide-number{right:auto;left:8px}
 .slide .source{max-width:1560px}
