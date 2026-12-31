@@ -22,3 +22,4 @@ html,body,.reveal-viewport{background:#ffffff}
 .slide .muted{color:#5c5c5c}
 
 .reveal .slide-number{right:auto;left:8px}
+.slide .source{max-width:1560px}

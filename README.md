@@ -1,4 +1,4 @@
-# Reading a Pangram result
+# Accuracy of the Pangram AI detector
 
 Slides on how well the AI detector Pangram works, by Stephen Zweibel.
 
